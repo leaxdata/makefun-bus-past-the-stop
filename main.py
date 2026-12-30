@@ -19,12 +19,12 @@ def target_path(argv):
 
 
 def check(text):
+    """Hold the excuse to the gate: 1-280 chars, one line, one sentence."""
     if not 1 <= len(text) <= 280:
         raise SystemExit("excuse outside the 1-280 character gate")
     if text != text.strip() or "\n" in text or "\r" in text:
         raise SystemExit("excuse must be one trimmed line")
-    endings = [ch for ch in text if ch in ".!?"]
-    if endings != ["."] or not text.endswith("."):
+    if sum(text.count(mark) for mark in ".!?") != 1 or not text.endswith("."):
         raise SystemExit("excuse must be exactly one sentence")
 
 
